@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Dark mode default */
+  --bg-primary: #0F1115;
+  --bg-surface: #171A21;
+  --bg-elevated: #1E222B;
+  --accent-primary: #D9A441; /* Warm gold/amber */
+  --accent-secondary: #4C6EF5; /* Indigo */
+  --text-primary: #F2EFE9;
+  --text-muted: #9A9488;
+  --border: #2A2E38;
+  --success: #4ADE80;
+  --danger: #F26B6B;
+
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
+}
+
+.light {
+  /* Light mode variant */
+  --bg-primary: #FAF7F0;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F3EFE6;
+  --accent-primary: #B8862E;
+  --accent-secondary: #3D5AE0;
+  --text-primary: #1A1A1A;
+  --text-muted: #6B6459;
+  --border: #E5DFD2;
+  --success: #16A34A;
+  --danger: #DC2626;
+
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom transitions and scrollbar styled for literary room */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* Micro-animations */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Glassmorphism glass overlay styling */
+.glass-panel {
+  backdrop-filter: blur(12px);
+  background-color: rgba(23, 26, 33, 0.7);
+  border: 1px solid rgba(42, 46, 56, 0.6);
+}
+
+.light .glass-panel {
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(229, 223, 210, 0.6);
+}
